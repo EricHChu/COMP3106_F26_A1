@@ -3,6 +3,13 @@
 # The pathfinding function must implement A* search to find the goal state
 import os
 
+#Takes the csv file in and returns the grid as a 2d list
+def parseGrid(filepath):
+  file = open(filepath, 'r')
+  text = file.read().splitlines()
+  grid = [text.split(',') for text in text]
+  return grid
+
 
 def pathfinding(filepath):
   # filepath is the path to a CSV file containing a grid 
@@ -22,13 +29,6 @@ def pathfinding(filepath):
   # num_states_explored is the number of states explored during A* search
   pass
   return optimal_path, optimal_path_cost, num_states_explored
-
-#Takes the csv file in and returns the grid as a 2d list
-def parseGrid(filepath):
-  file = open(filepath, 'r')
-  text = file.read().splitlines()
-  grid = [text.split(',') for text in text]
-  return grid
 
 fileDirectory = os.path.dirname(os.path.abspath(__file__))
 pathfinding(fileDirectory + "/Examples/Example0/grid.txt")
