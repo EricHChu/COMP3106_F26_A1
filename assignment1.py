@@ -1,6 +1,9 @@
 # Name this file to assignment1.py when you submit
 
 # The pathfinding function must implement A* search to find the goal state
+import os
+
+
 def pathfinding(filepath):
   # filepath is the path to a CSV file containing a grid 
 
@@ -12,7 +15,7 @@ def pathfinding(filepath):
   #2D list of the grid
   grid = parseGrid(filepath)
 
-  print(grid)
+  print("\n" + str(grid) + "\n")
 
   # optimal_path is a list of coordinate of squares visited (in order)
   # optimal_path_cost is the cost of the optimal path
@@ -27,7 +30,8 @@ def parseGrid(filepath):
   grid = [text.split(',') for text in text]
   return grid
 
-pathfinding("/Users/owner/Documents/GitHub/COMP3106_F26_A1/Examples/Example0/grid.txt")
+fileDirectory = os.path.dirname(os.path.abspath(__file__))
+pathfinding(fileDirectory + "/Examples/Example0/grid.txt")
 
 '''
 Initial Psuedocode for our pathfinding function:
