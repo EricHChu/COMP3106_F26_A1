@@ -17,7 +17,7 @@ class State:
     return State(position, self.treasureObtained.copy(), self.treasureLeft, self, self.g + 1)
 
   def __lt__(self, other):
-    if not (self.treasureLeft <= 0 and other.treasureLeft <= 0):
+    if not (self.treasureLeft <= 0 and other.treasureLeft <= 0) and not (self.treasureLeft == other.treasureLeft):
       return self.treasureLeft < other.treasureLeft
     return self.g < other.g
 
@@ -54,7 +54,7 @@ def pathfinding(filepath):
 
   frontier = [State(start)]
 
-  explored = {}
+  explored = {(0,0,0): frontier[0]}
 
   bestGoal = None
 
