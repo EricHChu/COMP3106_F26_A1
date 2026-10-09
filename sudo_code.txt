@@ -1,0 +1,132 @@
+//////SHORT VERSION//////
+
+Read and validate the grid.
+Find the start, goals, and treasures.
+Calculate the Manhattan distance to the nearest goal for each tile.
+
+Add the start state to a priority queue.
+
+While the queue has entries:
+    Take the state with the lowest cost-so-far + heuristic.
+    Skip outdated entries.
+    Count the state as explored.
+
+    If it is at a goal with treasure worth at least 5:
+        Reconstruct the path and return the results.
+
+    Otherwise:
+        Check each legal neighbouring tile.
+        Collect its treasure if it has not already been collected.
+        If this gives a cheaper route to the resulting state:
+            Save its cost and parent.
+            Add it to the queue.
+
+If no solution is found, report an error.
+
+//////LONG VERSION//////
+
+FUNCTION pathfinding(filepath):
+
+    SET required treasure value to 5
+
+    READ the comma-separated grid from the file
+        Remove whitespace from each cell
+        Ignore blank rows
+
+    VALIDATE the grid
+        Check that it is not empty
+        Check that all rows have the same length
+        Check that every tile has an allowed value
+        Check that there is exactly one start
+        Check that there is at least one goal
+        If any check fails, report an error
+
+    FIND the start position, all goal positions, and all treasures
+        Store each treasure's position and value
+
+    FOR each position in the grid:
+        Calculate its Manhattan distance to each goal
+        Store the smallest distance as its heuristic value
+
+    CREATE the start state:
+        (start row, start column, empty treasure collection)
+
+    SET the total value of the empty treasure collection to 0
+    SET the best known cost of the start state to 0
+    SET the parent of the start state to NONE
+    SET the explored-state count to 0
+
+    CREATE an empty priority queue
+
+    ADD the start state to the queue with:
+        Priority = its heuristic value
+        Route cost = 0
+        A unique insertion number to break priority ties
+
+    WHILE the priority queue is not empty:
+
+        REMOVE the entry with the lowest priority
+            If priorities are equal, select the earliest inserted entry
+
+        IF the entry's route cost is not the state's best known cost:
+            Skip this outdated entry
+
+        INCREASE the explored-state count by 1
+
+        GET the state's position and collected treasures
+        LOOK UP the total value of those collected treasures
+
+        IF the position is a goal AND collected value is at least 5:
+
+            CREATE an empty path
+
+            FOLLOW parent links from this state back to the start
+                Add each state's coordinates to the path
+
+            REVERSE the path so the start comes first
+
+            RETURN:
+                The coordinate path
+                The current route cost
+                The explored-state count
+
+        FOR each neighbouring position in up, down, left, right order:
+
+            IF the position is outside the grid or contains a wall:
+                Skip this position
+
+            KEEP the current treasure collection
+
+            IF the neighbour contains an uncollected treasure:
+                Create a new collection containing that treasure
+
+                IF this collection has no cached total:
+                    Store its total as:
+                        Current total + new treasure's value
+
+            CREATE the next state:
+                (neighbour row, neighbour column, updated collection)
+
+            CALCULATE the tentative route cost:
+                Current route cost + 1
+
+            LOOK UP the next state's best known cost
+                Use infinity if the state has not been reached before
+
+            IF the tentative cost is lower than the best known cost:
+
+                UPDATE the next state's best known cost
+                SET its parent to the current state
+
+                CALCULATE its priority:
+                    Tentative route cost + heuristic at its position
+
+                ADD it to the priority queue with:
+                    Its priority
+                    A unique insertion number
+                    Its route cost
+                    Its full state
+
+    IF the queue becomes empty without finding a solution:
+        Report that no route can collect enough treasure
+        and finish at a goal
