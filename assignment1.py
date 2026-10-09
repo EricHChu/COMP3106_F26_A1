@@ -13,9 +13,6 @@ Some notes b4 getting into this stupid ass long code:
     - I used a frozenset to represent the collected treasure positions in the state.
       - Source: https://www.geeksforgeeks.org/python/frozenset-in-python/
     
-    - I used a priority queue (heapq) to implement the A* search algorithm.
-      - Source: https://www.geeksforgeeks.org/python/a-search-algorithm-in-python/
-
     - State format: (row, column, collected_treasures)
     
     - h(n) = |current_row - goal_row| + |current_column - goal_column|
