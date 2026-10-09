@@ -1,0 +1,9 @@
+Example0: Cost: 8  | Explored: 24
+
+Example1: Cost: 4  | Explored: 5
+
+Example2: Cost: 9  | Explored: 17
+
+Example3: Cost: 8  | Explored: 21
+
+Example4: Cost: 10 | Explored: Not Given
