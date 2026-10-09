@@ -20,8 +20,8 @@ Some notes b4 getting into this stupid ass long code:
     
     - h(n) = |current_row - goal_row| + |current_column - goal_column|
       - The heuristic ignores walls and treasure detours.
-      - So while it underestimate the remaining route cost,
-        it will not overestimate it.
+      - So while it underestimate the remaining route cost, it will not overestimate it.
+        - Source: https://stackoverflow.com/questions/1012691/a-heuristic-overestimation-underestimation
       - Treasure collection is handled separately by the state and goal test.
 
 '''
